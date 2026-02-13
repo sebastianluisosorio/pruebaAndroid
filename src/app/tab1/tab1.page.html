@@ -1,17 +1,88 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+    <ion-breadcrumbs>
+  <ion-breadcrumb href="#home">inicio</ion-breadcrumb>
+  <ion-breadcrumb href="#electronics">comidas</ion-breadcrumb>
+</ion-breadcrumbs>
+<ion-chip>
+  <ion-avatar>
+    <img alt="Silhouette of a person's head" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+  </ion-avatar>
+  <ion-label>Usuario</ion-label>
+  <ion-icon name="close-circle"></ion-icon>
+</ion-chip>
+
+<ion-chip>
+  <ion-icon name="pin" color="primary"></ion-icon>
+  <ion-label>Tienda cercana</ion-label>
+  <ion-icon name="close"></ion-icon>
+</ion-chip>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
+      <ion-title size="large">PRIMERO</ion-title>
     </ion-toolbar>
   </ion-header>
+  <ion-datetime class="calendario"></ion-datetime>
+  <ion-radio-group value="strawberries" , class="FONDO" >
+  <ion-radio value="grapes">pizza</ion-radio><br />
+  <ion-radio value="strawberries">hamburguesa</ion-radio><br />
+  <ion-radio value="pineapple">salchipapa</ion-radio><br />
+  <ion-radio value="cherries">perro</ion-radio>
+</ion-radio-group>
+<ion-range labelPlacement="stacked" label="nivel de salsa"></ion-range>
+<ion-toggle>PAPAS</ion-toggle><br /><br />
+<ion-toggle [checked]="true">GASEOSA</ion-toggle><br /><br />
+<ion-list>
+  <ion-list>
+    <H1>Datos del cliente</H1>
+    <ion-item>
+      <ion-input label="Nombre" placeholder="INGRESE DATOS"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input label="Contraseña" type="password" value="password"></ion-input>
+    </ion-item>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+    <ion-item>
+      <ion-input label="Celular" type="number" placeholder="000"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input label="Direccion" placeholder="INGRESE Direccion"></ion-input>
+    </ion-item>
+    
+  </ion-list>
+</ion-list>
+<ion-content class="ion-padding">
+  <ion-button expand="block" (click)="setOpen(true)">TERMINOS Y CONDICIONES</ion-button>
+  <ion-modal [isOpen]="isModalOpen">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>TERMINOS Y CONDICIONES</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="setOpen(false)">Close</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <p>
+          1. El tiempo del pedido no es fijo ya que se puede demorar mas.
+        </p>
+        <p>
+          2. Los datos suministrados se protejeran y no se usaran para fines secundarios.
+        </p>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+<ion-checkbox>Acepto los terminos y condiciones</ion-checkbox>
+<ion-button id="present-alert">Pedir</ion-button>
+<ion-alert
+  trigger="present-alert"
+  message="Su pedido fue realizado con exito"
+  [buttons]="alertButtons"
+></ion-alert>
+  
 </ion-content>

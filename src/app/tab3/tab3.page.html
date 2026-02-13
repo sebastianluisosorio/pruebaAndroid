@@ -1,17 +1,72 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+    
+    <ion-breadcrumbs>
+  <ion-breadcrumb href="#home">inicio</ion-breadcrumb>
+  <ion-breadcrumb href="#electronics">Juegos</ion-breadcrumb>
+  <ion-chip>
+  <ion-avatar>
+    <img alt="Silhouette of a person's head" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+  </ion-avatar>
+  <ion-label>Usuario</ion-label>
+  <ion-icon name="close-circle"></ion-icon>
+</ion-chip>
+
+<ion-chip>
+  <ion-icon name="pin" color="primary"></ion-icon>
+  <ion-label>Cuenta</ion-label>
+  <ion-icon name="close"></ion-icon>
+</ion-chip>
+</ion-breadcrumbs>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
+  <ion-searchbar></ion-searchbar>
   <ion-header collapse="condense">
     <ion-toolbar>
       <ion-title size="large">Tab 3</ion-title>
     </ion-toolbar>
   </ion-header>
+  <ion-card>
+  <ion-card-header>
+    <ion-card-title>SOLITARIO</ion-card-title>
+  </ion-card-header>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <ion-card-content>
+    Juego de cartas donde tendras que acomodar del as a la k.
+  </ion-card-content>
+</ion-card>
+  <H1>Preferencias</H1>
+  <ion-radio-group value="strawberries">
+  <ion-radio value="grapes">ACCION</ion-radio><br />
+  <ion-radio value="strawberries">TERROR</ion-radio><br />
+  <ion-radio value="pineapple">AVENTURA</ion-radio><br />
+  <ion-radio value="cherries">PLUZZES</ion-radio>
+</ion-radio-group>
+  <h1>Dia de entrega</h1>
+  <ion-datetime></ion-datetime>
+  <ion-button expand="block" (click)="setOpen(true)">TERMINOS Y SERVICIOS</ion-button>
+  <ion-modal [isOpen]="isModalOpen">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Modal</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="setOpen(false)">Close</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <p>
+          1. Entiendo el tratamiento de los datos privados.
+          2. No revender el juego
+        </p>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+  <ion-checkbox>Acepto terminos y condiciones</ion-checkbox>
+
+  <ion-button id="open-loading">Comprar</ion-button>
+<ion-loading trigger="open-loading" message="Compra en proceso" duration="3000"></ion-loading>
 </ion-content>

@@ -1,17 +1,142 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+    <ion-chip>
+  <ion-avatar>
+    <img alt="Silhouette of a person's head" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+  </ion-avatar>
+  <ion-label>USUARIO</ion-label>
+  <ion-icon name="close-circle"></ion-icon>
+</ion-chip>
+<ion-breadcrumbs>
+  <ion-breadcrumb href="#home">inicio</ion-breadcrumb>
+  <ion-breadcrumb href="#electronics">MUSICA</ion-breadcrumb>
+</ion-breadcrumbs>
+
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
+  <ion-searchbar></ion-searchbar>
+  @if (loaded) {
+<ion-list>
+  <ion-list-header>Cancion</ion-list-header>
+  <ion-item>
+    <ion-thumbnail slot="start">
+      <ion-icon style="width: 100%; height: 100%" name="musical-notes"></ion-icon>
+    </ion-thumbnail>
+    <ion-label>
+      <h3>Kilometros</h3>
+      <p>Los kaligaris</p>
+      
+    </ion-label>
+  </ion-item>
+</ion-list>
+} @else {
+<ion-list>
+  <ion-list-header>
+    <ion-skeleton-text [animated]="true" style="width: 80px"></ion-skeleton-text>
+  </ion-list-header>
+  <ion-item>
+    <ion-thumbnail slot="start">
+      <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+    </ion-thumbnail>
+    <ion-label>
+      <h3>
+        <ion-skeleton-text [animated]="true" style="width: 80%;"></ion-skeleton-text>
+      </h3>
+      <p>
+        <ion-skeleton-text [animated]="true" style="width: 60%;"></ion-skeleton-text>
+      </p>
+      <p>
+        <ion-skeleton-text [animated]="true" style="width: 30%;"></ion-skeleton-text>
+      </p>
+    </ion-label>
+  </ion-item>
+</ion-list>
+}
+<ion-list>
+  <ion-list-header>
+    <ion-skeleton-text [animated]="true" style="width: 80px"></ion-skeleton-text>
+  </ion-list-header>
+  <ion-item>
+    <ion-thumbnail slot="start">
+      <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+    </ion-thumbnail>
+    <ion-label>
+      <h3>
+        <ion-skeleton-text [animated]="true" style="width: 80%;"></ion-skeleton-text>
+      </h3>
+      <p>
+        <ion-skeleton-text [animated]="true" style="width: 60%;"></ion-skeleton-text>
+      </p>
+      <p>
+        <ion-skeleton-text [animated]="true" style="width: 30%;"></ion-skeleton-text>
+      </p>
+    </ion-label>
+  </ion-item>
+</ion-list>
+
+<ion-button (click)="loaded = !loaded">Mostrar</ion-button>
+
   <ion-header collapse="condense">
     <ion-toolbar>
       <ion-title size="large">Tab 2</ion-title>
     </ion-toolbar>
   </ion-header>
+  <ion-button id="open-loading">Cargar</ion-button>
+  <ion-loading trigger="open-loading" message="Cargando cancion y letra" duration="3000"></ion-loading>
+  <ion-range labelPlacement="start" label="Volumen"></ion-range>
+  <br />
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <ion-button expand="block" (click)="setOpen(true)">Letra</ion-button>
+  <ion-modal [isOpen]="isModalOpen">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Letra</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="setOpen(false)">Close</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <p>
+          Damas, niños y caballeros
+          Tengan ustedes muy pero muy buenas noches
+          Sean bienvenidos al mundo de la música
+          El circo y la alegría
+          Desde Córdoba capital
+          Después de tantos kilómetros recorridos
+          Llegan los Caligaris
+          Cada vez que pienso
+          Hoy me doy cuenta donde estoy y entiendo menos
+          Nunca supe bien por qué ni en qué momento
+        </p>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+  <ion-list>
+  <ion-list>
+    <ion-item>
+      <ion-input label="Usuario" placeholder="Nombre"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input label="Contraseña" type="password" value="password"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Puntuacion" type="number" placeholder="1-10"></ion-input>
+    </ion-item>
+
+    
+
+    <ion-item>
+      <ion-input label="Correo" type="email" placeholder="email@domain.com"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Comentario" placeholder=""></ion-input>
+    </ion-item>
+  </ion-list>
+</ion-list>
 </ion-content>

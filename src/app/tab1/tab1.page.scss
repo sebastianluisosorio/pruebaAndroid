@@ -1,0 +1,9 @@
+.FONDO {
+  background-color: rgb(204, 204, 204);             
+  border-radius: 15px;
+  display: flex; flex-direction: column; /* Mantiene las opciones en columna */ align-items: center; /* Centra horizontalmente */
+
+}
+.calendario {
+    height: 60%;
+}
